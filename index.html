@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Hub - Хиймэл оюун ухааны багажууд</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .serif-title { font-family: 'Instrument Serif', serif; }
+        
+        body {
+            background-color: #000000;
+        }
+        
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(74, 222, 128, 0.15);
+        }
+        
+        .card-hover:hover .card-image {
+            transform: scale(1.05);
+        }
+        
+        .card-hover:hover .green-icon {
+            background-color: #22c55e;
+            color: black;
+        }
+        
+        .category-title {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .category-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .card-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: #22c55e;
+            transition: width 0.3s ease;
+        }
+        
+        .btn-underline:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-animation-delay {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+        
+        .glow-green {
+            box-shadow: 0 0 30px rgba(74, 222, 128, 0.3);
+        }
+        
+        .image-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 md:px-12">
+            <div class="flex items-center justify-between py-6">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-black"></i>
+                    </div>
+                    <span class="text-lg font-semibold tracking-tight text-white">AI Tools Hub</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#writing" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 hover:text-green-400 transition-colors duration-150 btn-underline relative">Эссе</a>
+                    <a href="#math" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 hover:text-green-400 transition-colors duration-150 btn-underline relative">Математик</a>
+                    <a href="#coding" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 hover:text-green-400 transition-colors duration-150 btn-underline relative">Код</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6 text-white"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-black transform translate-x-full transition-transform duration-400 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#writing" class="text-2xl font-medium serif-title text-white mobile-link">Эссе бичих</a>
+            <a href="#math" class="text-2xl font-medium serif-title text-white mobile-link">Математик бодлого</a>
+            <a href="#coding" class="text-2xl font-medium serif-title text-white mobile-link">Код бичих</a>
+            <button id="close-menu" class="mt-8">
+                <i data-lucide="x" class="w-8 h-8 text-white"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 md:pt-40 pb-20 md:pb-32 px-6 md:px-12 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+        
+        <div class="max-w-6xl mx-auto relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-green-400 mb-6">Хиймэл оюун ухааны багажууд</p>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-semibold serif-title tracking-tight text-white leading-[1.1] mb-8">
+                        Сургалт, ажилд<br/>
+                        <span class="italic text-green-400">зориулсан AI</span> багажууд
+                    </h1>
+                    <p class="text-lg md:text-xl font-light text-neutral-400 leading-relaxed mb-12">
+                        Эссе бичих, математик бодлого шийдвэрлэх, код хөгжүүлэлтэд зориулсан шилдэг AI багажуудын цуглуулга.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#writing" class="inline-flex items-center gap-2 bg-green-500 text-black text-[11px] font-bold uppercase tracking-[0.15em] py-4 px-8 rounded-[2px] hover:bg-green-400 transition-colors duration-300 glow-green">
+                            <span>Эхлэх</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 border border-white/20 text-white text-[11px] font-bold uppercase tracking-[0.15em] py-4 px-8 rounded-[2px] hover:border-green-400 hover:text-green-400 transition-colors duration-300">
+                            <span>Дэлгэрэнгүй</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Images -->
+                <div class="relative hidden lg:block">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://picsum.photos/seed/ai-robot/400/300" alt="AI Robot" class="rounded-lg w-full h-48 object-cover border border-white/10">
+                            <img src="https://picsum.photos/seed/coding-screen/400/200" alt="Coding" class="rounded-lg w-full h-32 object-cover border border-white/10">
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img src="https://picsum.photos/seed/math-equations/400/200" alt="Math" class="rounded-lg w-full h-32 object-cover border border-white/10">
+                            <img src="https://picsum.photos/seed/writing-notebook/400/300" alt="Writing" class="rounded-lg w-full h-48 object-cover border border-white/10">
+                        </div>
+                    </div>
+                    <div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-green-500/20 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 border-y border-white/10 bg-neutral-950">
+        <div class="max-w-6xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 md:divide-x divide-white/10">
+                <div class="text-center md:px-8">
+                    <p class="text-3xl md:text-4xl font-semibold serif-title text-green-400">9+</p>
+                    <p class="text-sm font-light text-neutral-500 mt-2">AI багаж</p>
+                </div>
+                <div class="text-center md:px-8">
+                    <p class="text-3xl md:text-4xl font-semibold serif-title text-green-400">3</p>
+                    <p class="text-sm font-light text-neutral-500 mt-2">Ангилал</p>
+                </div>
+                <div class="text-center md:px-8">
+                    <p class="text-3xl md:text-4xl font-semibold serif-title text-green-400">100%</p>
+                    <p class="text-sm font-light text-neutral-500 mt-2">Үнэгүй туршилт</p>
+                </div>
+                <div class="text-center md:px-8">
+                    <p class="text-3xl md:text-4xl font-semibold serif-title text-green-400">24/7</p>
+                    <p class="text-sm font-light text-neutral-500 mt-2">Хандах боломж</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Writing Section -->
+    <section id="writing" class="py-20 md:py-32 px-6 md:px-12">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 category-title">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center float-animation">
+                        <i data-lucide="pen-tool" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-green-400">Ангилал 01</p>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-semibold serif-title tracking-tight text-white">
+                    Эссе бичих
+                </h2>
+                <p class="text-lg font-light text-neutral-500 mt-4 max-w-xl">
+                    Ном зохиол, судалгааны ажил, эссе бичихэд туслах AI багажууд
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- ChatGPT -->
+                <a href="https://chat.openai.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/chatgpt-ai/600/400" alt="ChatGPT" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">ChatGPT</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            OpenAI-ийн боловсруулсан хиймэл оюун ухааны чатбот. Эссе, өгүүлэл бичих, засахад тусална.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Grammarly -->
+                <a href="https://www.grammarly.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden" style="transition-delay: 0.1s;">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/grammar-check/600/400" alt="Grammarly" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="spell-check" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">Grammarly</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Англи хэлний грамматик, үг хэллэг, стильд зориулсан AI дэмжлэгтэй засварлагч.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- QuillBot -->
+                <a href="https://quillbot.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden" style="transition-delay: 0.2s;">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/quill-writing/600/400" alt="QuillBot" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="refresh-cw" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">QuillBot</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Өгүүлбэр дахин бичих, парафраз хийх, үгсийн санг өргөтгоход зориулсан AI хэрэгсэл.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Math Section -->
+    <section id="math" class="py-20 md:py-32 px-6 md:px-12 bg-neutral-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 category-title">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center float-animation-delay">
+                        <i data-lucide="calculator" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-green-400">Ангилал 02</p>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-semibold serif-title tracking-tight text-white">
+                    Математик бодлого
+                </h2>
+                <p class="text-lg font-light text-neutral-500 mt-4 max-w-xl">
+                    Математикийн бодлого шийдвэрлэх, тооцоолол хийхэд зориулсан AI багажууд
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Wolfram Alpha -->
+                <a href="https://www.wolframalpha.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/math-equations-board/600/400" alt="Wolfram Alpha" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="sigma" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">Wolfram Alpha</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Мэдлэгийн мотор. Математик, шинжлэх ухааны бүх төрлийн асуултад хариулт өгнө.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Photomath -->
+                <a href="https://photomath.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden" style="transition-delay: 0.1s;">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/phone-camera-math/600/400" alt="Photomath" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="camera" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">Photomath</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Зураг авах замаар математик бодлого шийдвэрлэнэ. Алхам алхмаар тайлбарладаг.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Microsoft Math Solver -->
+                <a href="https://mathsolver.microsoft.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden" style="transition-delay: 0.2s;">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/microsoft-math/600/400" alt="Microsoft Math Solver" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="divide" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">Microsoft Math Solver</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Microsoft-ийн математик бодлого шийдвэрлэгч. Төрөл бүрийн бодлого дэмжинэ.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coding Section -->
+    <section id="coding" class="py-20 md:py-32 px-6 md:px-12">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 category-title">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center float-animation">
+                        <i data-lucide="code-2" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-green-400">Ангилал 03</p>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-semibold serif-title tracking-tight text-white">
+                    Код бичих
+                </h2>
+                <p class="text-lg font-light text-neutral-500 mt-4 max-w-xl">
+                    Програмчлал, код хөгжүүлэлтэд зориулсан AI дэмжлэгтэй багажууд
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- GitHub Copilot -->
+                <a href="https://github.com/features/copilot" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-green-500/30 overflow-hidden glow-green">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/github-coding/600/400" alt="GitHub Copilot" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-green-500 flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="github" class="w-5 h-5 text-black"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">GitHub Copilot</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            GitHub-ийн AI код асистент. Код санал болгож, автомат дуусгадаг.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Replit -->
+                <a href="https://replit.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden" style="transition-delay: 0.1s;">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/replit-ide/600/400" alt="Replit" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="terminal" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">Replit</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Онлайн IDE платформ. AI тусламжтайгаар код бичиж, ажиллуулах боломжтой.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Codeium -->
+                <a href="https://codeium.com" target="_blank" class="group card-hover card-fade bg-neutral-900 rounded-lg border border-white/10 overflow-hidden" style="transition-delay: 0.2s;">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/code-editor/600/400" alt="Codeium" class="card-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 image-overlay"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="green-icon w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="wand-2" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold serif-title text-white mb-3">Codeium</h3>
+                        <p class="text-sm font-light text-neutral-400 leading-relaxed mb-6">
+                            Үнэгүй AI код асистент. Өндөр хурдтай код санал болгох системтэй.
+                        </p>
+                        <div class="flex items-center gap-2 text-green-400 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                            <span>Сайтаар зочлох</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 md:py-32 px-6 md:px-12 bg-green-500 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(to right, rgba(0,0,0,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.2) 1px, transparent 1px); background-size: 40px 40px;"></div>
+        <div class="max-w-6xl mx-auto relative">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl md:text-5xl font-semibold serif-title tracking-tight text-black mb-6">
+                    Өнөөдөр AI-г <span class="italic">туршаад</span> үз
+                </h2>
+                <p class="text-lg font-light text-black/70 leading-relaxed mb-10">
+                    Эдгээр багажууд нь таны суралцах, ажиллах процессыг хурдасгах болно. Үнэгүй туршиж эхлээрэй.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#writing" class="inline-flex items-center gap-2 bg-black text-white text-[11px] font-bold uppercase tracking-[0.15em] py-4 px-8 rounded-[2px] hover:bg-neutral-800 transition-colors duration-300">
+                        <span>Ангиллуудыг үзэх</span>
+                        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="inline-flex items-center gap-2 border-2 border-black text-black text-[11px] font-bold uppercase tracking-[0.15em] py-4 px-8 rounded-[2px] hover:bg-black hover:text-white transition-colors duration-300">
+                        <span>Дэлгэрэнгүй мэдээлэл</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 md:px-12 border-t border-white/10 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-black"></i>
+                        </div>
+                        <span class="text-lg font-semibold tracking-tight text-white">AI Tools Hub</span>
+                    </div>
+                    <p class="text-sm font-light text-neutral-500 leading-relaxed max-w-sm">
+                        Хиймэл оюун ухааны багажуудын цуглуулга. Суралцах, ажиллахад зориулсан шилдэг AI хэрэгслүүд.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-green-400 mb-4">Ангилал</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#writing" class="text-sm font-light text-neutral-500 hover:text-green-400 transition-colors duration-150">Эссе бичих</a></li>
+                        <li><a href="#math" class="text-sm font-light text-neutral-500 hover:text-green-400 transition-colors duration-150">Математик бодлого</a></li>
+                        <li><a href="#coding" class="text-sm font-light text-neutral-500 hover:text-green-400 transition-colors duration-150">Код бичих</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-green-400 mb-4">Холбоос</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://chat.openai.com" target="_blank" class="text-sm font-light text-neutral-500 hover:text-green-400 transition-colors duration-150">ChatGPT</a></li>
+                        <li><a href="https://www.grammarly.com" target="_blank" class="text-sm font-light text-neutral-500 hover:text-green-400 transition-colors duration-150">Grammarly</a></li>
+                        <li><a href="https://github.com/features/copilot" target="_blank" class="text-sm font-light text-neutral-500 hover:text-green-400 transition-colors duration-150">GitHub Copilot</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs font-light text-neutral-600">© 2024 AI Tools Hub. Бүх эрх хуулиар хамгаалагдсан.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-neutral-600 hover:text-green-400 transition-colors duration-150">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-neutral-600 hover:text-green-400 transition-colors duration-150">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-neutral-600 hover:text-green-400 transition-colors duration-150">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe category titles
+        document.querySelectorAll('.category-title').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Observe cards
+        document.querySelectorAll('.card-fade').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
